@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMAR JOMI ASSAM | My Land, My Right — Assam Land Records & Calculators</title>
+  <meta name="description" content="AMAR JOMI ASSAM — Independent educational platform for Assam land records, Dharitree, Bhunaksha, Sewa Setu, RCCMS tutorials, and Assam & Hailakandi land area calculators." />
+
+  <!-- Google Fonts: Plus Jakarta Sans (English) & Hind Siliguri (Bengali) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: '#0f5132',
+            emeraldForest: '#14532d',
+            emeraldLight: '#198754',
+            softSage: '#ecfdf5',
+            harvestGold: '#d97706',
+            harvestAmber: '#f59e0b',
+            slateBg: '#f8fafc',
+            slateCharcoal: '#0f172a'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
+            bengali: ['"Hind Siliguri"', '"Plus Jakarta Sans"', 'sans-serif']
+          },
+          boxShadow: {
+            civic: '0 10px 30px -10px rgba(15, 81, 50, 0.14)',
+            card: '0 4px 20px -4px rgba(15, 23, 42, 0.08)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    html[lang="bn"] body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    .bengali-text {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Subtle smooth transitions for accordion and modal */
+    .accordion-content {
+      transition: max-height 0.3s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-slateBg text-slateCharcoal antialiased selection:bg-emeraldDeep selection:text-white">
+
+  <!-- ==================== STICKY HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+
+        <!-- Brand Logo (Custom SVG Land/House Mark) -->
+        <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-emeraldDeep flex items-center justify-center shadow-sm group-hover:bg-emeraldForest transition-colors shrink-0">
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 14.5L16 5.5L27 14.5" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 13V23H23V13" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="13.5" y="16.5" width="5" height="6.5" rx="1" fill="#f59e0b"/>
+              <path d="M4 26.5C9.5 24 22.5 24 28 26.5" stroke="#86efac" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-base sm:text-lg font-extrabold tracking-tight text-emeraldDeep">AMAR JOMI ASSAM</span>
+            <span class="block text-[11px] sm:text-xs font-semibold text-harvestGold" data-i18n="brand_tagline">My Land, My Right.</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700" aria-label="Primary Navigation">
+          <a href="#calculators" class="hover:text-emeraldDeep transition-colors" data-i18n="nav_calculators">Calculators</a>
+          <a href="#tutorials" class="hover:text-emeraldDeep transition-colors" data-i18n="nav_tutorials">Tutorials</a>
+          <a href="#portals" class="hover:text-emeraldDeep transition-colors" data-i18n="nav_portals">Official Portals</a>
+          <a href="#guides" class="hover:text-emeraldDeep transition-colors" data-i18n="nav_guides">Citizen Guides</a>
+          <a href="#social" class="hover:text-emeraldDeep transition-colors" data-i18n="nav_social">Connect</a>
+        </nav>
+
+        <!-- Right Controls: Bilingual Toggle + Mobile Menu Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button
+            id="langToggleBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-softSage hover:bg-emerald-100 text-emeraldDeep border border-emerald-200 font-bold text-xs sm:text-sm transition-all shadow-sm"
+            aria-label="Toggle Language between English and Bengali"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802" />
+            </svg>
+            <span id="langToggleText" class="bengali-text">বাংলা</span>
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors"
+            aria-label="Open mobile menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 shadow-lg">
+      <nav class="flex flex-col gap-1.5 text-sm font-semibold text-slate-700" aria-label="Mobile Navigation">
+        <a href="#calculators" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-softSage hover:text-emeraldDeep transition-colors" data-i18n="nav_calculators">Calculators</a>
+        <a href="#tutorials" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-softSage hover:text-emeraldDeep transition-colors" data-i18n="nav_tutorials">Tutorials</a>
+        <a href="#portals" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-softSage hover:text-emeraldDeep transition-colors" data-i18n="nav_portals">Official Portals</a>
+        <a href="#guides" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-softSage hover:text-emeraldDeep transition-colors" data-i18n="nav_guides">Citizen Guides</a>
+        <a href="#social" class="mobile-nav-link px-4 py-3 rounded-xl hover:bg-softSage hover:text-emeraldDeep transition-colors" data-i18n="nav_social">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-emeraldForest via-emeraldDeep to-emerald-950 text-white">
+      <!-- Subtle decorative pattern -->
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs sm:text-sm font-bold mb-5 backdrop-blur-sm">
+            <span class="w-2 h-2 rounded-full bg-harvestAmber animate-pulse"></span>
+            <span data-i18n="hero_badge">Independent Assam Land Awareness Platform</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4" data-i18n="hero_title">
+            Understand Assam Land Records, Portals &amp; Measurements with Confidence
+          </h1>
+
+          <p class="text-base sm:text-lg text-emerald-100/95 leading-relaxed mb-8 max-w-2xl" data-i18n="hero_subtitle">
+            Step-by-step video guides on Dharitree, Bhunaksha, Sewa Setu, and RCCMS — plus accurate Assam Standard and Hailakandi District land area calculators for every citizen.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <a href="#calculators" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-harvestAmber hover:bg-harvestGold text-slateCharcoal font-extrabold text-sm sm:text-base shadow-lg transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="hero_cta_calc">Open Land Calculators</span>
+            </a>
+            <a href="#tutorials" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base transition-all">
+              <svg class="w-5 h-5 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span data-i18n="hero_cta_videos">Watch Video Tutorials</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DUAL LAND AREA CALCULATORS ==================== -->
+    <section id="calculators" class="py-14 sm:py-20 bg-softSage/60 border-b border-emerald-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="text-center mb-8 sm:mb-10">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-harvestGold mb-2" data-i18n="calc_eyebrow">Free Citizen Utility</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slateCharcoal" data-i18n="calc_heading">Assam &amp; Hailakandi Land Area Calculators</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl mx-auto text-sm sm:text-base" data-i18n="calc_subheading">
+            Switch between the Assam Standard Revenue Converter and the Hailakandi District Traditional Converter (Katha &amp; Chatak). Type in any field for instant live conversion.
+          </p>
+        </div>
+
+        <!-- Tab Switcher -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-7" role="tablist" aria-label="Land Area Calculator Tabs">
+          <button
+            id="tabAssamStd"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panelAssamStd"
+            class="px-5 py-3.5 rounded-2xl text-sm font-bold bg-emeraldDeep text-white shadow-civic transition-all flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            <span data-i18n="tab_assam_std">Assam Standard (Bigha, Katha, Lessa)</span>
+          </button>
+
+          <button
+            id="tabHailakandi"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panelHailakandi"
+            class="px-5 py-3.5 rounded-2xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-emeraldDeep hover:text-emeraldDeep transition-all flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+            </svg>
+            <span data-i18n="tab_hailakandi">Hailakandi District (Katha &amp; Chatak)</span>
+          </button>
+        </div>
+
+        <!-- ==================== TAB 1: ASSAM STANDARD CALCULATOR ==================== -->
+        <div id="panelAssamStd" role="tabpanel" aria-labelledby="tabAssamStd" class="bg-white rounded-3xl shadow-civic border border-emerald-100 p-5 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slateCharcoal" data-i18n="std_title">Assam Standard Land Area Converter</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="std_formula_line">1 Lessa = 144 sq ft | 20 Lessa = 1 Katha (2,880 sq ft) | 5 Katha = 1 Bigha (14,400 sq ft)</p>
+            </div>
+            <button
+              id="resetStdBtn"
+              type="button"
+              class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-colors"
+              data-i18n="btn_reset"
+            >
+              Reset
+            </button>
+          </div>
+
+          <!-- Instant Bidirectional Inputs Grid -->
+          <div class="mb-7">
+            <p class="text-xs font-bold uppercase tracking-wider text-emeraldDeep mb-3" data-i18n="bidirectional_hint">Instant Bidirectional Converter (Type in any box)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="p-3.5 rounded-2xl bg-softSage/70 border border-emerald-200/80">
+                <label for="std-bigha" class="block text-xs font-bold text-emeraldDeep mb-1" data-i18n="unit_bigha">Bigha (বিঘা)</label>
+                <input id="std-bigha" data-std-unit="bigha" type="number" min="0" step="any" value="1" class="std-input w-full px-3 py-2 rounded-xl border border-emerald-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                <span class="block text-[11px] text-slate-500 mt-1">14,400 sq. ft.</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slateBg border border-slate-200">
+                <label for="std-katha" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_katha_std">Katha — Assam (কাঠা)</label>
+                <input id="std-katha" data-std-unit="katha" type="number" min="0" step="any" value="5" class="std-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                <span class="block text-[11px] text-slate-500 mt-1">2,880 sq. ft.</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slateBg border border-slate-200">
+                <label for="std-lessa" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_lessa">Lessa (লেছা)</label>
+                <input id="std-lessa" data-std-unit="lessa" type="number" min="0" step="any" value="100" class="std-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                <span class="block text-[11px] text-slate-500 mt-1">144 sq. ft.</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slateBg border border-slate-200">
+                <label for="std-sqft" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_sqft">Square Feet (বর্গফুট)</label>
+                <input id="std-sqft" data-std-unit="sqft" type="number" min="0" step="any" value="14400" class="std-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                <span class="block text-[11px] text-slate-500 mt-1">sq. ft.</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slateBg border border-slate-200">
+                <label for="std-sqm" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_sqm">Square Meter (বর্গমিটার)</label>
+                <input id="std-sqm" data-std-unit="sqm" type="number" min="0" step="any" value="1337.8038" class="std-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                <span class="block text-[11px] text-slate-500 mt-1">1 sq m = 10.7639 sq ft</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slateBg border border-slate-200">
+                <label for="std-acre" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_acre">Acre (একর)</label>
+                <input id="std-acre" data-std-unit="acre" type="number" min="0" step="any" value="0.3306" class="std-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                <span class="block text-[11px] text-slate-500 mt-1">43,560 sq. ft.</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slateBg border border-slate-200">
+                <label for="std-decimal" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_decimal">Decimal / Shatak (শতক)</label>
+                <input id="std-decimal" data-std-unit="decimal" type="number" min="0" step="any" value="33.0579" class="std-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                <span class="block text-[11px] text-slate-500 mt-1">435.6 sq. ft.</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slateBg border border-slate-200">
+                <label for="std-hectare" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_hectare">Hectare (হেক্টর)</label>
+                <input id="std-hectare" data-std-unit="hectare" type="number" min="0" step="any" value="0.1338" class="std-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                <span class="block text-[11px] text-slate-500 mt-1">107,639.104 sq. ft.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compound Input Row (Bigha + Katha + Lessa) -->
+          <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+            <h4 class="text-sm font-extrabold text-emeraldDeep mb-3 flex items-center gap-2" data-i18n="std_compound_title">
+              Compound Calculator: Bigha + Katha + Lessa
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              <div>
+                <label for="std-comp-bigha" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="unit_bigha">Bigha (বিঘা)</label>
+                <input id="std-comp-bigha" type="number" min="0" step="any" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white font-bold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+              </div>
+              <div>
+                <label for="std-comp-katha" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="unit_katha_std">Katha — Assam (কাঠা)</label>
+                <input id="std-comp-katha" type="number" min="0" step="any" value="2" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white font-bold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+              </div>
+              <div>
+                <label for="std-comp-lessa" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="unit_lessa">Lessa (লেছা)</label>
+                <input id="std-comp-lessa" type="number" min="0" step="any" value="10" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white font-bold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-white border border-emerald-100">
+                <span class="block text-[11px] font-bold text-slate-500" data-i18n="lbl_total_sqft">Total Sq. Ft.</span>
+                <span id="std-comp-sqft" class="block text-base sm:text-lg font-extrabold text-emeraldDeep mt-0.5">7,200</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-emerald-100">
+                <span class="block text-[11px] font-bold text-slate-500" data-i18n="lbl_total_sqm">Sq. Meter</span>
+                <span id="std-comp-sqm" class="block text-base sm:text-lg font-extrabold text-slateCharcoal mt-0.5">668.9019</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-emerald-100">
+                <span class="block text-[11px] font-bold text-slate-500" data-i18n="lbl_total_acre">Acre</span>
+                <span id="std-comp-acre" class="block text-base sm:text-lg font-extrabold text-slateCharcoal mt-0.5">0.1653</span>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-emerald-100">
+                <span class="block text-[11px] font-bold text-slate-500" data-i18n="lbl_total_decimal">Decimal (Shatak)</span>
+                <span id="std-comp-decimal" class="block text-base sm:text-lg font-extrabold text-slateCharcoal mt-0.5">16.5289</span>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 col-span-2 sm:col-span-1">
+                <span class="block text-[11px] font-bold text-harvestGold" data-i18n="lbl_hlk_equiv">Hailakandi Equiv.</span>
+                <span id="std-comp-hlk" class="block text-sm sm:text-base font-extrabold text-amber-950 mt-0.5">10 Katha 0 Chatak</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: HAILAKANDI DISTRICT CALCULATOR ==================== -->
+        <div id="panelHailakandi" role="tabpanel" aria-labelledby="tabHailakandi" class="hidden space-y-6">
+          <div class="bg-white rounded-3xl shadow-civic border border-emerald-100 p-5 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-100">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1">
+                  <h3 class="text-lg sm:text-xl font-extrabold text-slateCharcoal" data-i18n="hlk_title">Hailakandi District Traditional Land Converter</h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-xs font-bold bengali-text">হাইলাকান্দি জেলা</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500" data-i18n="hlk_formula_line">1 Chatak = 45 sq ft | 16 Chatak = 1 Katha (720 sq ft) | 20 Katha = 1 Bigha (14,400 sq ft)</p>
+              </div>
+              <button
+                id="resetHlkBtn"
+                type="button"
+                class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-colors"
+                data-i18n="btn_reset"
+              >
+                Reset
+              </button>
+            </div>
+
+            <!-- Instant Bidirectional Inputs Grid -->
+            <div class="mb-7">
+              <p class="text-xs font-bold uppercase tracking-wider text-emeraldDeep mb-3" data-i18n="bidirectional_hint">Instant Bidirectional Converter (Type in any box)</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="p-3.5 rounded-2xl bg-softSage/70 border border-emerald-200/80">
+                  <label for="hlk-bigha" class="block text-xs font-bold text-emeraldDeep mb-1" data-i18n="unit_bigha">Bigha (বিঘা)</label>
+                  <input id="hlk-bigha" data-hlk-unit="bigha" type="number" min="0" step="any" value="0.05" class="hlk-input w-full px-3 py-2 rounded-xl border border-emerald-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                  <span class="block text-[11px] text-slate-500 mt-1">20 Katha = 14,400 sq. ft.</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200">
+                  <label for="hlk-katha" class="block text-xs font-bold text-harvestGold mb-1" data-i18n="unit_katha_hlk">Katha — Hailakandi (কাঠা)</label>
+                  <input id="hlk-katha" data-hlk-unit="katha" type="number" min="0" step="any" value="1" class="hlk-input w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                  <span class="block text-[11px] text-slate-500 mt-1">16 Chatak = 720 sq. ft.</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200">
+                  <label for="hlk-chatak" class="block text-xs font-bold text-harvestGold mb-1" data-i18n="unit_chatak">Chatak (ছটাক)</label>
+                  <input id="hlk-chatak" data-hlk-unit="chatak" type="number" min="0" step="any" value="16" class="hlk-input w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                  <span class="block text-[11px] text-slate-500 mt-1">45 sq. ft.</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slateBg border border-slate-200">
+                  <label for="hlk-sqft" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_sqft">Square Feet (বর্গফুট)</label>
+                  <input id="hlk-sqft" data-hlk-unit="sqft" type="number" min="0" step="any" value="720" class="hlk-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                  <span class="block text-[11px] text-slate-500 mt-1">sq. ft.</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slateBg border border-slate-200">
+                  <label for="hlk-sqm" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_sqm">Square Meter (বর্গমিটার)</label>
+                  <input id="hlk-sqm" data-hlk-unit="sqm" type="number" min="0" step="any" value="66.8902" class="hlk-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                  <span class="block text-[11px] text-slate-500 mt-1">1 sq m = 10.7639 sq ft</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slateBg border border-slate-200">
+                  <label for="hlk-acre" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_acre">Acre (একর)</label>
+                  <input id="hlk-acre" data-hlk-unit="acre" type="number" min="0" step="any" value="0.0165" class="hlk-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                  <span class="block text-[11px] text-slate-500 mt-1">43,560 sq. ft.</span>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slateBg border border-slate-200 sm:col-span-2">
+                  <label for="hlk-decimal" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_decimal">Decimal / Shatak (শতক)</label>
+                  <input id="hlk-decimal" data-hlk-unit="decimal" type="number" min="0" step="any" value="1.6529" class="hlk-input w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-base font-extrabold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                  <span class="block text-[11px] text-slate-500 mt-1">435.6 sq. ft.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compound Input Row (Bigha + Katha + Chatak) -->
+            <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200">
+              <h4 class="text-sm font-extrabold text-amber-950 mb-3 flex items-center gap-2" data-i18n="hlk_compound_title">
+                Compound Calculator: Bigha + Katha + Chatak (Hailakandi)
+              </h4>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <div>
+                  <label for="hlk-comp-bigha" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_bigha">Bigha (বিঘা)</label>
+                  <input id="hlk-comp-bigha" type="number" min="0" step="any" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white font-bold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                </div>
+                <div>
+                  <label for="hlk-comp-katha" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_katha_hlk">Katha — Hailakandi (কাঠা)</label>
+                  <input id="hlk-comp-katha" type="number" min="0" step="any" value="4" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white font-bold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                </div>
+                <div>
+                  <label for="hlk-comp-chatak" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="unit_chatak">Chatak (ছটাক)</label>
+                  <input id="hlk-comp-chatak" type="number" min="0" step="any" value="8" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white font-bold text-slateCharcoal focus:outline-none focus:ring-2 focus:ring-emeraldDeep" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-center">
+                <div class="p-3 rounded-xl bg-white border border-amber-100">
+                  <span class="block text-[11px] font-bold text-slate-500" data-i18n="lbl_total_sqft">Total Sq. Ft.</span>
+                  <span id="hlk-comp-sqft" class="block text-base sm:text-lg font-extrabold text-emeraldDeep mt-0.5">3,240</span>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-amber-100">
+                  <span class="block text-[11px] font-bold text-slate-500" data-i18n="lbl_total_sqm">Sq. Meter</span>
+                  <span id="hlk-comp-sqm" class="block text-base sm:text-lg font-extrabold text-slateCharcoal mt-0.5">301.0059</span>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-amber-100">
+                  <span class="block text-[11px] font-bold text-slate-500" data-i18n="lbl_total_acre">Acre</span>
+                  <span id="hlk-comp-acre" class="block text-base sm:text-lg font-extrabold text-slateCharcoal mt-0.5">0.0744</span>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-amber-100">
+                  <span class="block text-[11px] font-bold text-slate-500" data-i18n="lbl_total_decimal">Decimal (Shatak)</span>
+                  <span id="hlk-comp-decimal" class="block text-base sm:text-lg font-extrabold text-slateCharcoal mt-0.5">7.438</span>
+                </div>
+                <div class="p-3 rounded-xl bg-softSage border border-emerald-200 col-span-2 sm:col-span-1">
+                  <span class="block text-[11px] font-bold text-emeraldDeep" data-i18n="lbl_std_equiv">Assam Std Equiv.</span>
+                  <span id="hlk-comp-std" class="block text-sm sm:text-base font-extrabold text-emeraldDeep mt-0.5">1 Katha 2.5 Lessa</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1914 Historical Reference Card + 3 Reasons + Special Caution -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Historical Reference Card -->
+            <div class="lg:col-span-7 bg-white rounded-3xl shadow-card border border-amber-200 p-6 sm:p-7">
+              <div class="flex items-start gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-harvestGold flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-harvestGold" data-i18n="hlk_ref_eyebrow">Historical Reference</span>
+                  <h4 class="text-base sm:text-lg font-extrabold text-slateCharcoal mt-0.5" data-i18n="hlk_ref_title">1914 Report of the Weights and Measures Committee (Cachar &amp; Sylhet)</h4>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4" data-i18n="hlk_ref_desc">
+                The <strong>1914 Report of the Weights and Measures Committee</strong> documents the traditional land measurement system of the Cachar &amp; Sylhet region (historically including Hailakandi), recording <strong>16 Chatak = 1 Katha</strong> and <strong>20 Katha = 1 Bigha</strong>:
+              </p>
+
+              <!-- Exact 5-Row Reference Table -->
+              <div class="overflow-hidden rounded-2xl border border-amber-200/80 divide-y divide-amber-100 text-xs sm:text-sm font-bold">
+                <div class="flex items-center justify-between px-4 py-2.5 bg-amber-50/70 text-slateCharcoal">
+                  <span data-i18n="ref_row1_l">1 Chatak (১ ছটাক)</span>
+                  <span class="text-emeraldDeep" data-i18n="ref_row1_r">= 45 sq. ft. (৪৫ বর্গফুট)</span>
+                </div>
+                <div class="flex items-center justify-between px-4 py-2.5 bg-white text-slateCharcoal">
+                  <span data-i18n="ref_row2_l">16 Chatak (১৬ ছটাক)</span>
+                  <span class="text-emeraldDeep" data-i18n="ref_row2_r">= 1 Katha (১ কাঠা)</span>
+                </div>
+                <div class="flex items-center justify-between px-4 py-2.5 bg-amber-50/70 text-slateCharcoal">
+                  <span data-i18n="ref_row3_l">1 Katha (১ কাঠা)</span>
+                  <span class="text-emeraldDeep" data-i18n="ref_row3_r">= 720 sq. ft. (৭২০ বর্গফুট)</span>
+                </div>
+                <div class="flex items-center justify-between px-4 py-2.5 bg-white text-slateCharcoal">
+                  <span data-i18n="ref_row4_l">20 Katha (২০ কাঠা)</span>
+                  <span class="text-emeraldDeep" data-i18n="ref_row4_r">= 1 Bigha (১ বিঘা)</span>
+                </div>
+                <div class="flex items-center justify-between px-4 py-3 bg-emeraldDeep text-white">
+                  <span data-i18n="ref_row5_l">1 Bigha (১ বিঘা)</span>
+                  <span data-i18n="ref_row5_r">= 14,400 sq. ft. (১৪,৪০০ বর্গফুট)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 Reasons + Special Caution Box -->
+            <div class="lg:col-span-5 flex flex-col gap-5">
+              <div class="bg-white rounded-3xl shadow-card border border-slate-200 p-6">
+                <h4 class="text-sm sm:text-base font-extrabold text-slateCharcoal mb-3.5 flex items-center gap-2" data-i18n="hlk_why_title">
+                  <svg class="w-5 h-5 text-emeraldDeep shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Why Is This Old Measurement Still Important?
+                </h4>
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-700" data-i18n="hlk_why_list">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-softSage text-emeraldDeep font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <span>Understanding old land survey and <strong>Chitha</strong> records.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-softSage text-emeraldDeep font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <span>Local land buying/selling and traditional measurement calculations.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded-full bg-softSage text-emeraldDeep font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <span>Comparing old land areas with current digital records.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Highlighted Amber Special Caution Box -->
+              <div class="rounded-3xl bg-amber-50 border-2 border-amber-300 p-5 text-xs sm:text-sm text-amber-950 flex items-start gap-3 shadow-sm">
+                <svg class="w-6 h-6 text-harvestGold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                </svg>
+                <p data-i18n="hlk_caution">
+                  <strong>Special Caution:</strong> Local measurements can vary by area. Customary local usage and official government measurement rules are separate — always verify official land records, deeds, and legal documents with the concerned revenue authorities.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED YOUTUBE TUTORIALS GALLERY ==================== -->
+    <section id="tutorials" class="py-14 sm:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-harvestGold mb-2" data-i18n="tut_eyebrow">Video Library</span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slateCharcoal" data-i18n="tut_heading">Featured YouTube Tutorials</h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl" data-i18n="tut_subheading">
+              Watch practical, easy-to-follow tutorials from @amarjomiassam on Assam's digital land portals.
+            </p>
+          </div>
+          <a href="https://www.youtube.com/@amarjomiassam" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            <span data-i18n="tut_all_yt">View All on YouTube</span>
+          </a>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2 mb-8" id="videoFilters" role="group" aria-label="Filter tutorials by category">
+          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emeraldDeep text-white shadow-sm transition-all" data-i18n="filter_all">All</button>
+          <button type="button" data-filter="dharitree" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-softSage hover:text-emeraldDeep transition-all" data-i18n="filter_dharitree">Dharitree &amp; ILRMS</button>
+          <button type="button" data-filter="maps" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-softSage hover:text-emeraldDeep transition-all" data-i18n="filter_maps">Maps &amp; Dag No.</button>
+          <button type="button" data-filter="sewasetu" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-softSage hover:text-emeraldDeep transition-all" data-i18n="filter_sewasetu">Sewa Setu &amp; RCCMS</button>
+        </div>
+
+        <!-- Video Cards Grid -->
+        <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OFFICIAL ASSAM LAND PORTALS DIRECTORY ==================== -->
+    <section id="portals" class="py-14 sm:py-20 bg-slateBg border-y border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-harvestGold mb-2" data-i18n="portals_eyebrow">Quick Access Directory</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slateCharcoal" data-i18n="portals_heading">Official Assam Land Portals</h2>
+          <p class="text-slate-600 mt-2 max-w-2xl mx-auto text-sm sm:text-base" data-i18n="portals_subheading">
+            Direct external links to official Government of Assam and Government of India land record portals.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Portal 1: ILRMS & Dharitree -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 flex flex-col justify-between hover:border-emerald-300 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-softSage text-emeraldDeep flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-slateCharcoal mb-2" data-i18n="p1_title">ILRMS &amp; Dharitree Assam</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p1_desc">
+                Integrated Land Records Management System to view Jamabandi (RoR), Chitha, Patta details, and land classification online.
+              </p>
+            </div>
+            <a href="https://ilrms.assam.gov.in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-softSage hover:bg-emeraldDeep text-emeraldDeep hover:text-white font-bold text-sm transition-colors">
+              <span data-i18n="visit_portal">Visit Official Portal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+          </div>
+
+          <!-- Portal 2: Sewa Setu Assam -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 flex flex-col justify-between hover:border-emerald-300 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-softSage text-emeraldDeep flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z"/></svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-slateCharcoal mb-2" data-i18n="p2_title">Sewa Setu Assam</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p2_desc">
+                Single citizen service portal for digitally signed Jamabandi copies, mutation, NOC, and RCCMS revenue court applications.
+              </p>
+            </div>
+            <a href="https://sewasetu.assam.gov.in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-softSage hover:bg-emeraldDeep text-emeraldDeep hover:text-white font-bold text-sm transition-colors">
+              <span data-i18n="visit_portal">Visit Official Portal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+          </div>
+
+          <!-- Portal 3: Bhunaksha Assam -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 flex flex-col justify-between hover:border-emerald-300 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-softSage text-emeraldDeep flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-slateCharcoal mb-2" data-i18n="p3_title">Bhunaksha Assam</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p3_desc">
+                Digital cadastral village maps to check plot boundaries, locate Dag Numbers, and inspect plot geometry online.
+              </p>
+            </div>
+            <a href="https://bhunaksha.assam.gov.in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-softSage hover:bg-emeraldDeep text-emeraldDeep hover:text-white font-bold text-sm transition-colors">
+              <span data-i18n="visit_portal">Visit Official Portal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+          </div>
+
+          <!-- Portal 4: RCCMS Assam -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 flex flex-col justify-between hover:border-emerald-300 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-softSage text-emeraldDeep flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z"/></svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-slateCharcoal mb-2" data-i18n="p4_title">RCCMS Assam</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p4_desc">
+                Revenue Court Case Management System for tracking revenue court cases, hearing dates, cause lists, and orders.
+              </p>
+            </div>
+            <a href="https://rccms.assam.gov.in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-softSage hover:bg-emeraldDeep text-emeraldDeep hover:text-white font-bold text-sm transition-colors">
+              <span data-i18n="visit_portal">Visit Official Portal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+          </div>
+
+          <!-- Portal 5: Basundhara & e-Khajana -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 flex flex-col justify-between hover:border-emerald-300 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-softSage text-emeraldDeep flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-slateCharcoal mb-2" data-i18n="p5_title">Basundhara &amp; e-Khajana</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5" data-i18n="p5_desc">
+                Mission Basundhara land services, online land revenue payment (e-Khajana), mutation, partition, and reclassification.
+              </p>
+            </div>
+            <a href="https://basundhara.assam.gov.in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-softSage hover:bg-emeraldDeep text-emeraldDeep hover:text-white font-bold text-sm transition-colors">
+              <span data-i18n="visit_portal">Visit Official Portal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+          </div>
+
+          <!-- Portal 6: Bhuvan Panchayat Geoportal -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-200/80 flex flex-col justify-between hover:border-emerald-300 transition-all">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-softSage text-emeraldDeep flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-slateCharcoal mb-2" data-i18n="p6_title">Bhuvan Panchayat Geoportal</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3" data-i18n="p6_desc">
+                ISRO's satellite map portal to locate plots using GPS and view village cadastral overlays.
+              </p>
+              <p class="text-[11px] bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-2.5 mb-4" data-i18n="p6_note">
+                <strong>Note:</strong> Hailakandi Bhuvan map shows 2nd R.S. survey dag numbers, which may differ from current Dharitree records.
+              </p>
+            </div>
+            <a href="https://bhuvanpanchayat.nrsc.gov.in/index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-softSage hover:bg-emeraldDeep text-emeraldDeep hover:text-white font-bold text-sm transition-colors">
+              <span data-i18n="visit_portal">Visit Official Portal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE CITIZEN GUIDES (ACCORDION) ==================== -->
+    <section id="guides" class="py-14 sm:py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-harvestGold mb-2" data-i18n="guides_eyebrow">Step-by-Step Help</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slateCharcoal" data-i18n="guides_heading">Citizen Land Awareness Guides</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="guides_subheading">
+            Click any topic below to expand clear, practical steps for common Assam land record tasks.
+          </p>
+        </div>
+
+        <div class="space-y-4" id="guidesAccordion">
+          <!-- Guide 1 -->
+          <div class="rounded-2xl border border-slate-200 bg-slateBg/60 overflow-hidden">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-extrabold text-sm sm:text-base text-slateCharcoal hover:text-emeraldDeep transition-colors" aria-expanded="true">
+              <span data-i18n="g1_q">1. How to check Jamabandi online on Dharitree?</span>
+              <svg class="accordion-icon w-5 h-5 text-emeraldDeep shrink-0 rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+            <div class="accordion-body px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2" data-i18n="g1_a">
+              <ol class="list-decimal pl-5 space-y-1.5">
+                <li>Visit the official <strong>ILRMS / Dharitree</strong> portal (<code>ilrms.assam.gov.in</code>) and click on <strong>Dharitree (Land Records)</strong>.</li>
+                <li>Select your <strong>District</strong>, <strong>Circle</strong>, and <strong>Village / Town</strong> from the dropdown menus.</li>
+                <li>Search by <strong>Dag Number</strong>, <strong>Patta Number</strong>, or <strong>Pattadar Name</strong> to view your online Jamabandi record.</li>
+              </ol>
+              <p class="p-3 rounded-xl bg-softSage border border-emerald-200 text-emeraldDeep text-xs mt-2">
+                <strong>Important:</strong> The free Dharitree view is for information only. For a legally valid, digitally signed certified copy of Jamabandi, apply online through <strong>Sewa Setu Assam</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Guide 2 -->
+          <div class="rounded-2xl border border-slate-200 bg-slateBg/60 overflow-hidden">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-extrabold text-sm sm:text-base text-slateCharcoal hover:text-emeraldDeep transition-colors" aria-expanded="false">
+              <span data-i18n="g2_q">2. How to locate Dag Number using Bhunaksha &amp; Bhuvan Map?</span>
+              <svg class="accordion-icon w-5 h-5 text-emeraldDeep shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+            <div class="accordion-body hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2" data-i18n="g2_a">
+              <p>You can locate your plot's Dag Number from home using two official map tools:</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Bhunaksha Assam:</strong> Select District, Circle, Lot, and Village to view the cadastral map and click any plot to inspect its Dag Number and area.</li>
+                <li><strong>Bhuvan Panchayat Geoportal:</strong> Enable GPS on your phone or search your village satellite view, turn on the cadastral layer, and tap on your land location to see the plot number.</li>
+              </ul>
+              <p class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs mt-2">
+                <strong>Hailakandi Survey Caution:</strong> On Bhuvan Map, Hailakandi District displays <strong>2nd R.S. survey</strong> dag numbers, which may differ from the current Dag Numbers in Dharitree. Always cross-verify with your Circle Office or Jamabandi.
+              </p>
+            </div>
+          </div>
+
+          <!-- Guide 3 -->
+          <div class="rounded-2xl border border-slate-200 bg-slateBg/60 overflow-hidden">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-extrabold text-sm sm:text-base text-slateCharcoal hover:text-emeraldDeep transition-colors" aria-expanded="false">
+              <span data-i18n="g3_q">3. What is ILRMS (Integrated Land Records Management System)?</span>
+              <svg class="accordion-icon w-5 h-5 text-emeraldDeep shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+            <div class="accordion-body hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2" data-i18n="g3_a">
+              <p><strong>ILRMS</strong> is Assam's unified digital land ecosystem connecting multiple revenue services:</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong>Dharitree:</strong> Digital Record of Rights (Jamabandi &amp; Chitha).</li>
+                <li><strong>Basundhara:</strong> Online citizen services for mutation, partition, and settlement.</li>
+                <li><strong>Bhunaksha:</strong> Digitized cadastral village maps.</li>
+                <li><strong>NGDRS &amp; NOC:</strong> Property deed registration and No Objection Certificates for land sale.</li>
+                <li><strong>e-Khajana:</strong> Online payment of annual land revenue.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Guide 4 -->
+          <div class="rounded-2xl border border-slate-200 bg-slateBg/60 overflow-hidden">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-5 text-left font-extrabold text-sm sm:text-base text-slateCharcoal hover:text-emeraldDeep transition-colors" aria-expanded="false">
+              <span data-i18n="g4_q">4. RCCMS Section 151 Revision Overview via Sewa Setu</span>
+              <svg class="accordion-icon w-5 h-5 text-emeraldDeep shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+            <div class="accordion-body hidden px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2" data-i18n="g4_a">
+              <p>Citizens seeking revision of revenue orders under <strong>Section 151 of the Assam Land and Revenue Regulation, 1886</strong> can submit applications online through <strong>Sewa Setu Assam</strong>, which integrates directly with <strong>RCCMS</strong> (Revenue Court Case Management System) for case tracking and hearing updates.</p>
+              <p class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs mt-2">
+                <strong>Legal Verification Note:</strong> Revenue court procedures and limitation periods depend on specific case facts. Always consult a qualified advocate or verify requirements with the concerned Revenue Court before filing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SOCIAL HUB ==================== -->
+    <section id="social" class="py-14 sm:py-20 bg-softSage/50 border-t border-emerald-100">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-harvestGold mb-2" data-i18n="social_eyebrow">Join the Community</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slateCharcoal" data-i18n="social_heading">Connect with AMAR JOMI ASSAM</h2>
+          <p class="text-slate-600 mt-2 max-w-xl mx-auto text-sm sm:text-base" data-i18n="social_subheading">
+            Follow our official public channels for new land awareness videos, updates, and infographics.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- YouTube Card -->
+          <div class="bg-white rounded-3xl p-7 shadow-card border border-slate-200/80 text-center flex flex-col items-center justify-between">
+            <div>
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-4">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-slateCharcoal">YouTube</h3>
+              <p class="text-xs font-semibold text-slate-500 mt-1 mb-5">@amarjomiassam</p>
+            </div>
+            <a href="https://www.youtube.com/@amarjomiassam" target="_blank" rel="noopener noreferrer" class="w-full px-5 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition-colors" data-i18n="social_yt_btn">
+              Subscribe on YouTube
+            </a>
+          </div>
+
+          <!-- Facebook Card -->
+          <div class="bg-white rounded-3xl p-7 shadow-card border border-slate-200/80 text-center flex flex-col items-center justify-between">
+            <div>
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-slateCharcoal">Facebook Page</h3>
+              <p class="text-xs font-semibold text-slate-500 mt-1 mb-5">/amarjomiassam</p>
+            </div>
+            <a href="https://www.facebook.com/amarjomiassam" target="_blank" rel="noopener noreferrer" class="w-full px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-colors" data-i18n="social_fb_btn">
+              Follow on Facebook
+            </a>
+          </div>
+
+          <!-- Instagram Card (Coming Soon) -->
+          <!-- INSTAGRAM LINK: When your Instagram profile is ready, replace the <span> below with an <a href="YOUR_INSTAGRAM_URL" target="_blank" rel="noopener noreferrer"> button -->
+          <div class="bg-white rounded-3xl p-7 shadow-card border border-dashed border-slate-300 text-center flex flex-col items-center justify-between">
+            <div>
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-50 text-pink-600 flex items-center justify-center mb-4">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </div>
+              <h3 class="text-lg font-extrabold text-slateCharcoal">Instagram</h3>
+              <p class="text-xs font-semibold text-slate-500 mt-1 mb-5" data-i18n="social_ig_sub">Official handle launching soon</p>
+            </div>
+            <span class="w-full px-5 py-3 rounded-xl bg-slate-100 text-slate-500 font-bold text-sm cursor-not-allowed" data-i18n="social_ig_btn">
+              Coming Soon
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROMINENT BILINGUAL DISCLAIMER BANNER ==================== -->
+    <section class="bg-amber-50 border-t border-amber-200 py-8">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-start gap-3.5">
+          <svg class="w-6 h-6 text-harvestGold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+          </svg>
+          <div class="text-xs sm:text-sm text-amber-950 leading-relaxed" data-i18n="disclaimer_text">
+            <strong>Public Awareness Disclaimer:</strong> AMAR JOMI ASSAM is an independent educational and public-awareness platform. It is <strong>NOT</strong> a government agency, nor is it affiliated with the Government of Assam. Content, calculators, and guides provided here do not constitute legal advice. Always verify land records, measurements, and procedures directly with official government portals and concerned revenue offices.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slateCharcoal text-slate-300 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <span class="block text-base font-extrabold text-white tracking-tight">AMAR JOMI ASSAM</span>
+        <span class="block text-xs text-amber-400 font-semibold mt-0.5" data-i18n="brand_tagline">My Land, My Right.</span>
+      </div>
+      <p class="text-xs text-slate-400" data-i18n="footer_copy">
+        © 2026 AMAR JOMI ASSAM. Independent Educational &amp; Land Awareness Initiative.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE YOUTUBE VIDEO MODAL ==================== -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modalVideoTitle">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-100">
+        <h3 id="modalVideoTitle" class="text-sm sm:text-base font-extrabold text-slateCharcoal line-clamp-1">Tutorial Video</h3>
+        <button id="closeModalBtn" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors" aria-label="Close video modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="relative w-full bg-black" style="padding-top: 56.25%;">
+        <iframe id="modalIframe" class="absolute inset-0 w-full h-full" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="px-5 py-3.5 bg-slateBg flex items-center justify-between gap-3">
+        <span class="text-xs font-semibold text-slate-500">@amarjomiassam</span>
+        <a id="modalYtLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-red-600 hover:text-red-700">
+          <span data-i18n="watch_on_yt">Watch on YouTube</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // ==================== 1. MOBILE MENU DRAWER ====================
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = !mobileDrawer.classList.contains('hidden');
+        const nextOpen = forceClose ? false : !isOpen;
+        mobileDrawer.classList.toggle('hidden', !nextOpen);
+        menuIconOpen.classList.toggle('hidden', nextOpen);
+        menuIconClose.classList.toggle('hidden', !nextOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(nextOpen));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      // ==================== 2. CALCULATOR TABS ====================
+      const tabAssamStd = document.getElementById('tabAssamStd');
+      const tabHailakandi = document.getElementById('tabHailakandi');
+      const panelAssamStd = document.getElementById('panelAssamStd');
+      const panelHailakandi = document.getElementById('panelHailakandi');
+
+      function switchCalcTab(active) {
+        const isStd = active === 'std';
+        panelAssamStd.classList.toggle('hidden', !isStd);
+        panelHailakandi.classList.toggle('hidden', isStd);
+        tabAssamStd.setAttribute('aria-selected', String(isStd));
+        tabHailakandi.setAttribute('aria-selected', String(!isStd));
+
+        const activeClass = 'px-5 py-3.5 rounded-2xl text-sm font-bold bg-emeraldDeep text-white shadow-civic transition-all flex items-center gap-2';
+        const inactiveClass = 'px-5 py-3.5 rounded-2xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-emeraldDeep hover:text-emeraldDeep transition-all flex items-center gap-2';
+
+        tabAssamStd.className = isStd ? activeClass : inactiveClass;
+        tabHailakandi.className = isStd ? inactiveClass : activeClass;
+      }
+
+      tabAssamStd.addEventListener('click', () => switchCalcTab('std'));
+      tabHailakandi.addEventListener('click', () => switchCalcTab('hlk'));
+
+      // ==================== 3. DUAL LAND AREA CALCULATORS ====================
+      const STD_FACTORS = {
+        bigha: 14400,
+        katha: 2880,
+        lessa: 144,
+        sqft: 1,
+        sqm: 10.7639104,
+        acre: 43560,
+        decimal: 435.6,
+        hectare: 107639.104
+      };
+
+      const HLK_FACTORS = {
+        bigha: 14400,
+        katha: 720,
+        chatak: 45,
+        sqft: 1,
+        sqm: 10.7639104,
+        acre: 43560,
+        decimal: 435.6
+      };
+
+      function formatInputVal(num) {
+        if (!isFinite(num) || isNaN(num) || num === 0) return '0';
+        if (Math.abs(num - Math.round(num)) < 1e-6) return String(Math.round(num));
+        return String(Number(num.toFixed(4)));
+      }
+
+      function formatDisplayVal(num) {
+        if (!isFinite(num) || isNaN(num) || num === 0) return '0';
+        if (Math.abs(num - Math.round(num)) < 1e-6) return Math.round(num).toLocaleString('en-IN');
+        return Number(num.toFixed(4)).toLocaleString('en-IN', { maximumFractionDigits: 4 });
+      }
+
+      // Bidirectional: Assam Standard
+      const stdInputs = document.querySelectorAll('.std-input');
+      stdInputs.forEach(input => {
+        input.addEventListener('input', (e) => {
+          const sourceUnit = e.target.dataset.stdUnit;
+          const val = parseFloat(e.target.value);
+          const safeVal = isNaN(val) || val < 0 ? 0 : val;
+          const totalSqFt = safeVal * STD_FACTORS[sourceUnit];
+
+          stdInputs.forEach(other => {
+            if (other !== e.target) {
+              const targetUnit = other.dataset.stdUnit;
+              other.value = formatInputVal(totalSqFt / STD_FACTORS[targetUnit]);
+            }
+          });
+        });
+      });
+
+      // Compound: Assam Standard (Bigha + Katha + Lessa)
+      const stdCompBigha = document.getElementById('std-comp-bigha');
+      const stdCompKatha = document.getElementById('std-comp-katha');
+      const stdCompLessa = document.getElementById('std-comp-lessa');
+
+      function updateStdCompound() {
+        const b = Math.max(0, parseFloat(stdCompBigha.value) || 0);
+        const k = Math.max(0, parseFloat(stdCompKatha.value) || 0);
+        const l = Math.max(0, parseFloat(stdCompLessa.value) || 0);
+        const totalSqFt = (b * 14400) + (k * 2880) + (l * 144);
+
+        document.getElementById('std-comp-sqft').textContent = formatDisplayVal(totalSqFt);
+        document.getElementById('std-comp-sqm').textContent = formatDisplayVal(totalSqFt / STD_FACTORS.sqm);
+        document.getElementById('std-comp-acre').textContent = formatDisplayVal(totalSqFt / STD_FACTORS.acre);
+        document.getElementById('std-comp-decimal').textContent = formatDisplayVal(totalSqFt / STD_FACTORS.decimal);
+
+        const hlkTotalChatak = totalSqFt / 45;
+        const hlkKathas = Math.floor(hlkTotalChatak / 16);
+        const hlkChataks = Number((hlkTotalChatak % 16).toFixed(2));
+        document.getElementById('std-comp-hlk').textContent = `${hlkKathas} Katha ${hlkChataks} Chatak`;
+      }
+
+      [stdCompBigha, stdCompKatha, stdCompLessa].forEach(el => el.addEventListener('input', updateStdCompound));
+      updateStdCompound();
+
+      document.getElementById('resetStdBtn').addEventListener('click', () => {
+        document.getElementById('std-bigha').value = '1';
+        document.getElementById('std-bigha').dispatchEvent(new Event('input'));
+        stdCompBigha.value = '0';
+        stdCompKatha.value = '2';
+        stdCompLessa.value = '10';
+        updateStdCompound();
+      });
+
+      // Bidirectional: Hailakandi District
+      const hlkInputs = document.querySelectorAll('.hlk-input');
+      hlkInputs.forEach(input => {
+        input.addEventListener('input', (e) => {
+          const sourceUnit = e.target.dataset.hlkUnit;
+          const val = parseFloat(e.target.value);
+          const safeVal = isNaN(val) || val < 0 ? 0 : val;
+          const totalSqFt = safeVal * HLK_FACTORS[sourceUnit];
+
+          hlkInputs.forEach(other => {
+            if (other !== e.target) {
+              const targetUnit = other.dataset.hlkUnit;
+              other.value = formatInputVal(totalSqFt / HLK_FACTORS[targetUnit]);
+            }
+          });
+        });
+      });
+
+      // Compound: Hailakandi District (Bigha + Katha + Chatak)
+      const hlkCompBigha = document.getElementById('hlk-comp-bigha');
+      const hlkCompKatha = document.getElementById('hlk-comp-katha');
+      const hlkCompChatak = document.getElementById('hlk-comp-chatak');
+
+      function updateHlkCompound() {
+        const b = Math.max(0, parseFloat(hlkCompBigha.value) || 0);
+        const k = Math.max(0, parseFloat(hlkCompKatha.value) || 0);
+        const c = Math.max(0, parseFloat(hlkCompChatak.value) || 0);
+        const totalSqFt = (b * 14400) + (k * 720) + (c * 45);
+
+        document.getElementById('hlk-comp-sqft').textContent = formatDisplayVal(totalSqFt);
+        document.getElementById('hlk-comp-sqm').textContent = formatDisplayVal(totalSqFt / HLK_FACTORS.sqm);
+        document.getElementById('hlk-comp-acre').textContent = formatDisplayVal(totalSqFt / HLK_FACTORS.acre);
+        document.getElementById('hlk-comp-decimal').textContent = formatDisplayVal(totalSqFt / HLK_FACTORS.decimal);
+
+        const stdTotalLessa = totalSqFt / 144;
+        const stdKathas = Math.floor(stdTotalLessa / 20);
+        const stdLessas = Number((stdTotalLessa % 20).toFixed(2));
+        document.getElementById('hlk-comp-std').textContent = `${stdKathas} Katha ${stdLessas} Lessa`;
+      }
+
+      [hlkCompBigha, hlkCompKatha, hlkCompChatak].forEach(el => el.addEventListener('input', updateHlkCompound));
+      updateHlkCompound();
+
+      document.getElementById('resetHlkBtn').addEventListener('click', () => {
+        document.getElementById('hlk-katha').value = '1';
+        document.getElementById('hlk-katha').dispatchEvent(new Event('input'));
+        hlkCompBigha.value = '0';
+        hlkCompKatha.value = '4';
+        hlkCompChatak.value = '8';
+        updateHlkCompound();
+      });
+
+      // ==================== 4. YOUTUBE TUTORIALS GALLERY & MODAL ====================
+      const VIDEOS = [
+        {
+          id: 'NvCcsms5hC4',
+          title: 'RCCMS Section 151 Revision Apply Online | Sewa Setu Assam | Revenue Court Application Tutorial',
+          category: 'sewasetu',
+          catLabelEn: 'Sewa Setu & RCCMS',
+          catLabelBn: 'সেবা সেতু ও RCCMS',
+          duration: '1:45'
+        },
+        {
+          id: 'O9n1fCSfUc8',
+          title: 'Dharitree Portal-এ Jamabandi কীভাবে দেখবেন? | Assam Land Records',
+          category: 'dharitree',
+          catLabelEn: 'Dharitree & ILRMS',
+          catLabelBn: 'ধরিত্রী ও ILRMS',
+          duration: '1:30'
+        },
+        {
+          id: 'Vnxbg45EBRc',
+          title: 'Location দিয়ে জমির Dag Number বের করুন | Bhunaksha Assam Full Tutorial',
+          category: 'maps',
+          catLabelEn: 'Maps & Dag No.',
+          catLabelBn: 'ম্যাপ ও দাগ নম্বর',
+          duration: '1:38'
+        },
+        {
+          id: 'xgcBEaXeieU',
+          title: 'ILRMS কী এবং কেন প্রয়োজন? | অসমের ডিজিটাল ভূমি ব্যবস্থা',
+          category: 'dharitree',
+          catLabelEn: 'Dharitree & ILRMS',
+          catLabelBn: 'ধরিত্রী ও ILRMS',
+          duration: '1:01'
+        },
+        {
+          id: '_FTyM1MG-74',
+          title: 'ঘরে বসেই জমির দাগ নম্বর খুঁজুন! Bhuvan Map | Assam',
+          category: 'maps',
+          catLabelEn: 'Maps & Dag No.',
+          catLabelBn: 'ম্যাপ ও দাগ নম্বর',
+          duration: '1:33'
+        }
+      ];
+
+      let currentFilter = 'all';
+      let currentLang = 'en';
+      const videoGrid = document.getElementById('videoGrid');
+
+      function renderVideos() {
+        const filtered = currentFilter === 'all' ? VIDEOS : VIDEOS.filter(v => v.category === currentFilter);
+        videoGrid.innerHTML = filtered.map(v => {
+          const catText = currentLang === 'bn' ? v.catLabelBn : v.catLabelEn;
+          const playText = currentLang === 'bn' ? 'ভিডিও দেখুন' : 'Play Tutorial';
+          return `
+            <article class="bg-white rounded-3xl overflow-hidden shadow-card border border-slate-200/80 flex flex-col justify-between group hover:border-emerald-300 transition-all">
+              <div>
+                <button type="button" data-video-id="${v.id}" data-video-title="${v.title.replace(/"/g, '&quot;')}" class="open-video-btn relative block w-full overflow-hidden bg-slate-900 text-left focus:outline-none">
+                  <img
+                    src="https://img.youtube.com/vi/${v.id}/hqdefault.jpg"
+                    alt="${v.title.replace(/"/g, '&quot;')}"
+                    loading="lazy"
+                    onerror="this.src='https://placehold.co/480x360/0f5132/ffffff?text=AMAR+JOMI+ASSAM'"
+                    class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300 opacity-95"
+                  />
+                  <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-lg bg-slate-950/85 text-white text-xs font-bold">${v.duration}</span>
+                  <div class="absolute inset-0 flex items-center justify-center bg-slate-950/25 group-hover:bg-slate-950/40 transition-colors">
+                    <div class="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                      <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                  </div>
+                </button>
+                <div class="p-5">
+                  <span class="inline-block px-2.5 py-1 rounded-lg bg-softSage text-emeraldDeep text-[11px] font-bold mb-2.5">${catText}</span>
+                  <h3 class="text-sm sm:text-base font-extrabold text-slateCharcoal leading-snug line-clamp-2">${v.title}</h3>
+                </div>
+              </div>
+              <div class="px-5 pb-5 flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                <button type="button" data-video-id="${v.id}" data-video-title="${v.title.replace(/"/g, '&quot;')}" class="open-video-btn text-xs sm:text-sm font-bold text-emeraldDeep hover:text-emeraldForest inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span>${playText}</span>
+                </button>
+                <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-slate-500 hover:text-red-600 transition-colors">YouTube ↗</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.open-video-btn').forEach(btn => {
+          btn.addEventListener('click', () => openVideoModal(btn.dataset.videoId, btn.dataset.videoTitle));
+        });
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emeraldDeep text-white shadow-sm transition-all'
+              : 'filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-softSage hover:text-emeraldDeep transition-all';
+          });
+          renderVideos();
+        });
+      });
+
+      // Video Modal Controls
+      const videoModal = document.getElementById('videoModal');
+      const modalIframe = document.getElementById('modalIframe');
+      const modalVideoTitle = document.getElementById('modalVideoTitle');
+      const modalYtLink = document.getElementById('modalYtLink');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      function openVideoModal(videoId, title) {
+        modalVideoTitle.textContent = title;
+        modalIframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+        modalYtLink.href = `https://www.youtube.com/watch?v=${videoId}`;
+        videoModal.classList.remove('hidden');
+        videoModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeVideoModal() {
+        videoModal.classList.add('hidden');
+        videoModal.classList.remove('flex');
+        modalIframe.src = '';
+        document.body.style.overflow = '';
+      }
+
+      closeModalBtn.addEventListener('click', closeVideoModal);
+      videoModal.addEventListener('click', (e) => {
+        if (e.target === videoModal) closeVideoModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) closeVideoModal();
+      });
+
+      renderVideos();
+
+      // ==================== 5. INTERACTIVE CITIZEN GUIDES ACCORDION ====================
+      document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          const body = trigger.nextElementSibling;
+          const icon = trigger.querySelector('.accordion-icon');
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          body.classList.toggle('hidden', expanded);
+          icon.classList.toggle('rotate-180', !expanded);
+        });
+      });
+
+      // ==================== 6. FULL ENGLISH / BENGALI BILINGUAL TOGGLE ====================
+      const TRANSLATIONS = {
+        en: {
+          brand_tagline: 'My Land, My Right.',
+          nav_calculators: 'Calculators',
+          nav_tutorials: 'Tutorials',
+          nav_portals: 'Official Portals',
+          nav_guides: 'Citizen Guides',
+          nav_social: 'Connect',
+          hero_badge: 'Independent Assam Land Awareness Platform',
+          hero_title: 'Understand Assam Land Records, Portals & Measurements with Confidence',
+          hero_subtitle: "Step-by-step video guides on Dharitree, Bhunaksha, Sewa Setu, and RCCMS — plus accurate Assam Standard and Hailakandi District land area calculators for every citizen.",
+          hero_cta_calc: 'Open Land Calculators',
+          hero_cta_videos: 'Watch Video Tutorials',
+          calc_eyebrow: 'Free Citizen Utility',
+          calc_heading: 'Assam & Hailakandi Land Area Calculators',
+          calc_subheading: 'Switch between the Assam Standard Revenue Converter and the Hailakandi District Traditional Converter (Katha & Chatak). Type in any field for instant live conversion.',
+          tab_assam_std: 'Assam Standard (Bigha, Katha, Lessa)',
+          tab_hailakandi: 'Hailakandi District (Katha & Chatak)',
+          std_title: 'Assam Standard Land Area Converter',
+          std_formula_line: '1 Lessa = 144 sq ft | 20 Lessa = 1 Katha (2,880 sq ft) | 5 Katha = 1 Bigha (14,400 sq ft)',
+          hlk_title: 'Hailakandi District Traditional Land Converter',
+          hlk_formula_line: '1 Chatak = 45 sq ft | 16 Chatak = 1 Katha (720 sq ft) | 20 Katha = 1 Bigha (14,400 sq ft)',
+          btn_reset: 'Reset',
+          bidirectional_hint: 'Instant Bidirectional Converter (Type in any box)',
+          unit_bigha: 'Bigha (বিঘা)',
+          unit_katha_std: 'Katha — Assam (কাঠা)',
+          unit_katha_hlk: 'Katha — Hailakandi (কাঠা)',
+          unit_lessa: 'Lessa (লেছা)',
+          unit_chatak: 'Chatak (ছটাক)',
+          unit_sqft: 'Square Feet (বর্গফুট)',
+          unit_sqm: 'Square Meter (বর্গমিটার)',
+          unit_acre: 'Acre (একর)',
+          unit_decimal: 'Decimal / Shatak (শতক)',
+          unit_hectare: 'Hectare (হেক্টর)',
+          std_compound_title: 'Compound Calculator: Bigha + Katha + Lessa',
+          hlk_compound_title: 'Compound Calculator: Bigha + Katha + Chatak (Hailakandi)',
+          lbl_total_sqft: 'Total Sq. Ft.',
+          lbl_total_sqm: 'Sq. Meter',
+          lbl_total_acre: 'Acre',
+          lbl_total_decimal: 'Decimal (Shatak)',
+          lbl_hlk_equiv: 'Hailakandi Equiv.',
+          lbl_std_equiv: 'Assam Std Equiv.',
+          hlk_ref_eyebrow: 'Historical Reference',
+          hlk_ref_title: '1914 Report of the Weights and Measures Committee (Cachar & Sylhet)',
+          hlk_ref_desc: 'The <strong>1914 Report of the Weights and Measures Committee</strong> documents the traditional land measurement system of the Cachar &amp; Sylhet region (historically including Hailakandi), recording <strong>16 Chatak = 1 Katha</strong> and <strong>20 Katha = 1 Bigha</strong>:',
+          ref_row1_l: '1 Chatak (১ ছটাক)',
+          ref_row1_r: '= 45 sq. ft. (৪৫ বর্গফুট)',
+          ref_row2_l: '16 Chatak (১৬ ছটাক)',
+          ref_row2_r: '= 1 Katha (১ কাঠা)',
+          ref_row3_l: '1 Katha (১ কাঠা)',
+          ref_row3_r: '= 720 sq. ft. (৭২০ বর্গফুট)',
+          ref_row4_l: '20 Katha (২০ কাঠা)',
+          ref_row4_r: '= 1 Bigha (১ বিঘা)',
+          ref_row5_l: '1 Bigha (১ বিঘা)',
+          ref_row5_r: '= 14,400 sq. ft. (১৪,৪০০ বর্গফুট)',
+          hlk_why_title: 'Why Is This Old Measurement Still Important?',
+          hlk_why_list: '<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-softSage text-emeraldDeep font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span><span>Understanding old land survey and <strong>Chitha</strong> records.</span></li><li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-softSage text-emeraldDeep font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span><span>Local land buying/selling and traditional measurement calculations.</span></li><li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-softSage text-emeraldDeep font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span><span>Comparing old land areas with current digital records.</span></li>',
+          hlk_caution: '<strong>Special Caution:</strong> Local measurements can vary by area. Customary local usage and official government measurement rules are separate — always verify official land records, deeds, and legal documents with the concerned revenue authorities.',
+          tut_eyebrow: 'Video Library',
+          tut_heading: 'Featured YouTube Tutorials',
+          tut_subheading: "Watch practical, easy-to-follow tutorials from @amarjomiassam on Assam's digital land portals.",
+          tut_all_yt: 'View All on YouTube',
+          filter_all: 'All',
+          filter_dharitree: 'Dharitree & ILRMS',
+          filter_maps: 'Maps & Dag No.',
+          filter_sewasetu: 'Sewa Setu & RCCMS',
+          portals_eyebrow: 'Quick Access Directory',
+          portals_heading: 'Official Assam Land Portals',
+          portals_subheading: 'Direct external links to official Government of Assam and Government of India land record portals.',
+          visit_portal: 'Visit Official Portal',
+          p1_title: 'ILRMS & Dharitree Assam',
+          p1_desc: 'Integrated Land Records Management System to view Jamabandi (RoR), Chitha, Patta details, and land classification online.',
+          p2_title: 'Sewa Setu Assam',
+          p2_desc: 'Single citizen service portal for digitally signed Jamabandi copies, mutation, NOC, and RCCMS revenue court applications.',
+          p3_title: 'Bhunaksha Assam',
+          p3_desc: 'Digital cadastral village maps to check plot boundaries, locate Dag Numbers, and inspect plot geometry online.',
+          p4_title: 'RCCMS Assam',
+          p4_desc: 'Revenue Court Case Management System for tracking revenue court cases, hearing dates, cause lists, and orders.',
+          p5_title: 'Basundhara & e-Khajana',
+          p5_desc: 'Mission Basundhara land services, online land revenue payment (e-Khajana), mutation, partition, and reclassification.',
+          p6_title: 'Bhuvan Panchayat Geoportal',
+          p6_desc: "ISRO's satellite map portal to locate plots using GPS and view village cadastral overlays.",
+          p6_note: '<strong>Note:</strong> Hailakandi Bhuvan map shows 2nd R.S. survey dag numbers, which may differ from current Dharitree records.',
+          guides_eyebrow: 'Step-by-Step Help',
+          guides_heading: 'Citizen Land Awareness Guides',
+          guides_subheading: 'Click any topic below to expand clear, practical steps for common Assam land record tasks.',
+          g1_q: '1. How to check Jamabandi online on Dharitree?',
+          g1_a: '<ol class="list-decimal pl-5 space-y-1.5"><li>Visit the official <strong>ILRMS / Dharitree</strong> portal (<code>ilrms.assam.gov.in</code>) and click on <strong>Dharitree (Land Records)</strong>.</li><li>Select your <strong>District</strong>, <strong>Circle</strong>, and <strong>Village / Town</strong> from the dropdown menus.</li><li>Search by <strong>Dag Number</strong>, <strong>Patta Number</strong>, or <strong>Pattadar Name</strong> to view your online Jamabandi record.</li></ol><p class="p-3 rounded-xl bg-softSage border border-emerald-200 text-emeraldDeep text-xs mt-2"><strong>Important:</strong> The free Dharitree view is for information only. For a legally valid, digitally signed certified copy of Jamabandi, apply online through <strong>Sewa Setu Assam</strong>.</p>',
+          g2_q: '2. How to locate Dag Number using Bhunaksha & Bhuvan Map?',
+          g2_a: '<p>You can locate your plot\'s Dag Number from home using two official map tools:</p><ul class="list-disc pl-5 space-y-1.5"><li><strong>Bhunaksha Assam:</strong> Select District, Circle, Lot, and Village to view the cadastral map and click any plot to inspect its Dag Number and area.</li><li><strong>Bhuvan Panchayat Geoportal:</strong> Enable GPS on your phone or search your village satellite view, turn on the cadastral layer, and tap on your land location to see the plot number.</li></ul><p class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs mt-2"><strong>Hailakandi Survey Caution:</strong> On Bhuvan Map, Hailakandi District displays <strong>2nd R.S. survey</strong> dag numbers, which may differ from the current Dag Numbers in Dharitree. Always cross-verify with your Circle Office or Jamabandi.</p>',
+          g3_q: '3. What is ILRMS (Integrated Land Records Management System)?',
+          g3_a: '<p><strong>ILRMS</strong> is Assam\'s unified digital land ecosystem connecting multiple revenue services:</p><ul class="list-disc pl-5 space-y-1.5"><li><strong>Dharitree:</strong> Digital Record of Rights (Jamabandi &amp; Chitha).</li><li><strong>Basundhara:</strong> Online citizen services for mutation, partition, and settlement.</li><li><strong>Bhunaksha:</strong> Digitized cadastral village maps.</li><li><strong>NGDRS &amp; NOC:</strong> Property deed registration and No Objection Certificates for land sale.</li><li><strong>e-Khajana:</strong> Online payment of annual land revenue.</li></ul>',
+          g4_q: '4. RCCMS Section 151 Revision Overview via Sewa Setu',
+          g4_a: '<p>Citizens seeking revision of revenue orders under <strong>Section 151 of the Assam Land and Revenue Regulation, 1886</strong> can submit applications online through <strong>Sewa Setu Assam</strong>, which integrates directly with <strong>RCCMS</strong> (Revenue Court Case Management System) for case tracking and hearing updates.</p><p class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs mt-2"><strong>Legal Verification Note:</strong> Revenue court procedures and limitation periods depend on specific case facts. Always consult a qualified advocate or verify requirements with the concerned Revenue Court before filing.</p>',
+          social_eyebrow: 'Join the Community',
+          social_heading: 'Connect with AMAR JOMI ASSAM',
+          social_subheading: 'Follow our official public channels for new land awareness videos, updates, and infographics.',
+          social_yt_btn: 'Subscribe on YouTube',
+          social_fb_btn: 'Follow on Facebook',
+          social_ig_sub: 'Official handle launching soon',
+          social_ig_btn: 'Coming Soon',
+          disclaimer_text: '<strong>Public Awareness Disclaimer:</strong> AMAR JOMI ASSAM is an independent educational and public-awareness platform. It is <strong>NOT</strong> a government agency, nor is it affiliated with the Government of Assam. Content, calculators, and guides provided here do not constitute legal advice. Always verify land records, measurements, and procedures directly with official government portals and concerned revenue offices.',
+          footer_copy: '© 2026 AMAR JOMI ASSAM. Independent Educational & Land Awareness Initiative.',
+          watch_on_yt: 'Watch on YouTube'
+        },
+        bn: {
+          brand_tagline: 'আমার জমি, আমার অধিকার।',
+          nav_calculators: 'ক্যালকুলেটর',
+          nav_tutorials: 'টিউটোরিয়াল',
+          nav_portals: 'সরকারি পোর্টাল',
+          nav_guides: 'নাগরিক গাইড',
+          nav_social: 'যুক্ত হোন',
+          hero_badge: 'অসমের স্বাধীন ভূমি-সচেতনতা প্ল্যাটফর্ম',
+          hero_title: 'অসমের জমির রেকর্ড, পোর্টাল ও পরিমাপ সহজে বুঝুন',
+          hero_subtitle: 'ধরিত্রী, ভূনকশা, সেবা সেতু এবং RCCMS-এর সহজ ভিডিও টিউটোরিয়াল — সাথে অসম স্ট্যান্ডার্ড এবং হাইলাকান্দি জেলার ঐতিহ্যবাহী জমি মাপার ক্যালকুলেটর।',
+          hero_cta_calc: 'জমির ক্যালকুলেটর দেখুন',
+          hero_cta_videos: 'ভিডিও টিউটোরিয়াল দেখুন',
+          calc_eyebrow: 'বিনামূল্যে নাগরিক টুল',
+          calc_heading: 'অসম ও হাইলাকান্দি জমির পরিমাপ ক্যালকুলেটর',
+          calc_subheading: 'অসম স্ট্যান্ডার্ড রাজস্ব পরিমাপ এবং হাইলাকান্দি জেলার ঐতিহ্যবাহী কাঠা ও ছটাকের হিসাবের মধ্যে সহজেই পরিবর্তন করুন। যেকোনো ঘরে সংখ্যা লিখলেই সাথে সাথে ফলাফল পাবেন।',
+          tab_assam_std: 'অসম স্ট্যান্ডার্ড (বিঘা, কাঠা, লেছা)',
+          tab_hailakandi: 'হাইলাকান্দি জেলা (কাঠা ও ছটাক)',
+          std_title: 'অসম স্ট্যান্ডার্ড জমির পরিমাপ ক্যালকুলেটর',
+          std_formula_line: '১ লেছা = ১৪৪ বর্গফুট | ২০ লেছা = ১ কাঠা (২,৮৮০ বর্গফুট) | ৫ কাঠা = ১ বিঘা (১৪,৪০০ বর্গফুট)',
+          hlk_title: 'হাইলাকান্দি জেলার ঐতিহ্যবাহী কাঠা ও ছটাকের হিসাব',
+          hlk_formula_line: '১ ছটাক = ৪৫ বর্গফুট | ১৬ ছটাক = ১ কাঠা (৭২০ বর্গফুট) | ২০ কাঠা = ১ বিঘা (১৪,৪০০ বর্গফুট)',
+          btn_reset: 'রিসেট',
+          bidirectional_hint: 'তাৎক্ষণিক রূপান্তর (যেকোনো বক্সে সংখ্যা লিখুন)',
+          unit_bigha: 'বিঘা (Bigha)',
+          unit_katha_std: 'কাঠা — অসম (Katha)',
+          unit_katha_hlk: 'কাঠা — হাইলাকান্দি (Katha)',
+          unit_lessa: 'লেছা (Lessa)',
+          unit_chatak: 'ছটাক (Chatak)',
+          unit_sqft: 'বর্গফুট (Sq. Ft.)',
+          unit_sqm: 'বর্গমিটার (Sq. Meter)',
+          unit_acre: 'একর (Acre)',
+          unit_decimal: 'শতক / ডেসিমেল (Decimal)',
+          unit_hectare: 'হেক্টর (Hectare)',
+          std_compound_title: 'যৌথ হিসাব: বিঘা + কাঠা + লেছা',
+          hlk_compound_title: 'যৌথ হিসাব: বিঘা + কাঠা + ছটাক (হাইলাকান্দি)',
+          lbl_total_sqft: 'মোট বর্গফুট',
+          lbl_total_sqm: 'বর্গমিটার',
+          lbl_total_acre: 'একর',
+          lbl_total_decimal: 'শতক (Decimal)',
+          lbl_hlk_equiv: 'হাইলাকান্দি সমতুল্য',
+          lbl_std_equiv: 'অসম স্ট্যান্ডার্ড সমতুল্য',
+          hlk_ref_eyebrow: 'ঐতিহাসিক প্রমাণ',
+          hlk_ref_title: '১৯১৪ সালের Report of the Weights and Measures Committee (কাছাড় ও সিলেট)',
+          hlk_ref_desc: '১৯১৪ সালের <strong>Report of the Weights and Measures Committee</strong>-তে কাছাড় ও সিলেট অঞ্চলের (যার ঐতিহাসিক অংশ হাইলাকান্দি) জমির পরিমাপের পদ্ধতি উল্লেখ করা হয়েছে। সেখানে স্পষ্টভাবে <strong>১৬ ছটাক = ১ কাঠা</strong> এবং <strong>২০ কাঠা = ১ বিঘা</strong> হিসাবটি পাওয়া যায়:',
+          ref_row1_l: '১ ছটাক (1 Chatak)',
+          ref_row1_r: '= ৪৫ বর্গফুট (45 sq. ft.)',
+          ref_row2_l: '১৬ ছটাক (16 Chatak)',
+          ref_row2_r: '= ১ কাঠা (1 Katha)',
+          ref_row3_l: '১ কাঠা (1 Katha)',
+          ref_row3_r: '= ৭২০ বর্গফুট (720 sq. ft.)',
+          ref_row4_l: '২০ কাঠা (20 Katha)',
+          ref_row4_r: '= ১ বিঘা (1 Bigha)',
+          ref_row5_l: '১ বিঘা (1 Bigha)',
+          ref_row5_r: '= ১৪,৪০০ বর্গফুট (14,400 sq. ft.)',
+          hlk_why_title: 'এই পুরোনো পদ্ধতি এখনও কেন গুরুত্বপূর্ণ?',
+          hlk_why_list: '<li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-softSage text-emeraldDeep font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">১</span><span>পুরোনো জমির জরিপ ও <strong>চিঠা (Chitha)</strong> রেকর্ড বুঝতে।</span></li><li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-softSage text-emeraldDeep font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">২</span><span>স্থানীয় জমি ক্রয়-বিক্রয় ও মাপজোখের হিসাব বুঝতে।</span></li><li class="flex items-start gap-2.5"><span class="w-5 h-5 rounded-full bg-softSage text-emeraldDeep font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">৩</span><span>পুরোনো জমির পরিমাণের সঙ্গে বর্তমান ডিজিটাল রেকর্ডের তুলনা করতে।</span></li>',
+          hlk_caution: '<strong>বিশেষ সতর্কতা:</strong> এলাকাভেদে স্থানীয় পরিমাপে পার্থক্য থাকতে পারে। স্থানীয়ভাবে প্রচলিত হিসাব এবং সরকারি পরিমাপ পদ্ধতি আলাদা বিষয় — সরকারি ভূমি রেকর্ড, দলিল ও আইনগত কাজে সংশ্লিষ্ট রাজস্ব কর্তৃপক্ষের কাছ থেকে পরিমাপ যাচাই করে নেবেন।',
+          tut_eyebrow: 'ভিডিও লাইব্রেরি',
+          tut_heading: 'জনপ্রিয় ইউটিউব টিউটোরিয়াল',
+          tut_subheading: 'অসমের ডিজিটাল ভূমি পোর্টালগুলো ব্যবহারের সহজ টিউটোরিয়াল দেখুন @amarjomiassam চ্যানেলে।',
+          tut_all_yt: 'ইউটিউবে সব ভিডিও দেখুন',
+          filter_all: 'সবগুলো',
+          filter_dharitree: 'ধরিত্রী ও ILRMS',
+          filter_maps: 'ম্যাপ ও দাগ নম্বর',
+          filter_sewasetu: 'সেবা সেতু ও RCCMS',
+          portals_eyebrow: 'দ্রুত অ্যাক্সেস ডিরেক্টরি',
+          portals_heading: 'অসমের সরকারি ভূমি পোর্টালসমূহ',
+          portals_subheading: 'অসম সরকার ও ভারত সরকারের অফিসিয়াল ভূমি রেকর্ড পোর্টালগুলোর সরাসরি লিংক।',
+          visit_portal: 'অফিসিয়াল পোর্টালে যান',
+          p1_title: 'ILRMS ও ধরিত্রী অসম',
+          p1_desc: 'অনলাইনে জমাবন্দী (RoR), চিঠা, পাট্টা এবং জমির শ্রেণিবিভাগ দেখার সমন্বিত ভূমি রেকর্ড পোর্টাল।',
+          p2_title: 'সেবা সেতু অসম (Sewa Setu)',
+          p2_desc: 'ডিজিটালি স্বাক্ষরিত জমাবন্দী কপি, মিউটেশন, NOC এবং RCCMS রাজস্ব আদালতের আবেদনের একক পোর্টাল।',
+          p3_title: 'ভূনকশা অসম (Bhunaksha)',
+          p3_desc: 'ডিজিটাল মৌজা ম্যাপে জমির সীমানা, দাগ নম্বর এবং প্লটের নকশা অনলাইনে দেখার পোর্টাল।',
+          p4_title: 'RCCMS অসম',
+          p4_desc: 'রাজস্ব আদালতের মামলার স্থিতি, শুনানির তারিখ, কজ লিস্ট এবং আদেশ ট্র্যাক করার পোর্টাল।',
+          p5_title: 'বসুন্ধরা ও ই-খাজানা',
+          p5_desc: 'মিশন বসুন্ধরা ভূমি সেবা, অনলাইন জমির খাজানা প্রদান (e-Khajana), নামজারি ও শ্রেণি পরিবর্তন।',
+          p6_title: 'ভুবন পঞ্চায়েত জিওপোর্টাল',
+          p6_desc: 'ISRO-এর স্যাটেলাইট ম্যাপের মাধ্যমে GPS দিয়ে জমির অবস্থান ও ম্যাপ দেখার পোর্টাল।',
+          p6_note: '<strong>নোট:</strong> হাইলাকান্দির ভুবন ম্যাপে ২য় আর.এস. (2nd R.S.) জরিপের দাগ নম্বর দেখা যায়, যা বর্তমান ধরিত্রী রেকর্ডের চেয়ে ভিন্ন হতে পারে।',
+          guides_eyebrow: 'ধাপে ধাপে সহায়তা',
+          guides_heading: 'নাগরিক ভূমি-সচেতনতা গাইড',
+          guides_subheading: 'অসমের জমির রেকর্ড সংক্রান্ত সাধারণ কাজগুলো সহজে জানতে নিচের যেকোনো বিষয়ে ক্লিক করুন।',
+          g1_q: '১. ধরিত্রী পোর্টালে অনলাইনে জমাবন্দী কীভাবে দেখবেন?',
+          g1_a: '<ol class="list-decimal pl-5 space-y-1.5"><li>অফিসিয়াল <strong>ILRMS / ধরিত্রী</strong> পোর্টালে (<code>ilrms.assam.gov.in</code>) যান এবং <strong>Dharitree (Land Records)</strong>-এ ক্লিক করুন।</li><li>ড্রপডাউন থেকে আপনার <strong>জেলা</strong>, <strong>সার্কেল</strong> এবং <strong>গ্রাম / শহর</strong> নির্বাচন করুন।</li><li><strong>দাগ নম্বর</strong>, <strong>পাট্টা নম্বর</strong> অথবা <strong>পাট্টাদারের নাম</strong> দিয়ে অনলাইন জমাবন্দী দেখুন।</li></ol><p class="p-3 rounded-xl bg-softSage border border-emerald-200 text-emeraldDeep text-xs mt-2"><strong>গুরুত্বপূর্ণ:</strong> ধরিত্রীর ফ্রি কপি শুধুমাত্র তথ্যের জন্য। আইনগতভাবে বৈধ ডিজিটালি স্বাক্ষরিত সার্টিফায়েড কপির জন্য <strong>সেবা সেতু অসম</strong> থেকে আবেদন করুন।</p>',
+          g2_q: '২. ভূনকশা ও ভুবন ম্যাপ ব্যবহার করে দাগ নম্বর কীভাবে খুঁজবেন?',
+          g2_a: '<p>ঘরে বসেই দুটি অফিসিয়াল ম্যাপ টুলের মাধ্যমে আপনার জমির দাগ নম্বর খুঁজতে পারেন:</p><ul class="list-disc pl-5 space-y-1.5"><li><strong>ভূনকশা অসম:</strong> জেলা, সার্কেল, লট ও গ্রাম নির্বাচন করে ম্যাপের যেকোনো প্লটে ক্লিক করলে দাগ নম্বর ও জমির পরিমাণ দেখা যাবে।</li><li><strong>ভুবন পঞ্চায়েত ম্যাপ:</strong> ফোনের GPS চালু করে বা গ্রাম সার্চ করে স্যাটেলাইট ম্যাপে ক্যাডাস্ট্রাল লেয়ার চালু করুন এবং জমির অবস্থানে ক্লিক করুন।</li></ul><p class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs mt-2"><strong>হাইলাকান্দি জরিপ সতর্কতা:</strong> ভুবন ম্যাপে হাইলাকান্দি জেলার <strong>২য় আর.এস. (2nd R.S.)</strong> জরিপের দাগ নম্বর দেখায়, যা ধরিত্রীর বর্তমান দাগ নম্বরের সাথে নাও মিলতে পারে। সর্বদা সার্কেল অফিস বা জমাবন্দীর সাথে মিলিয়ে নিন।</p>',
+          g3_q: '৩. ILRMS (Integrated Land Records Management System) কী?',
+          g3_a: '<p><strong>ILRMS</strong> হলো অসমের সমন্বিত ডিজিটাল ভূমি ব্যবস্থা, যা একাধিক রাজস্ব সেবাকে একত্রে যুক্ত করে:</p><ul class="list-disc pl-5 space-y-1.5"><li><strong>ধরিত্রী:</strong> ডিজিটাল জমির রেকর্ড (জমাবন্দী ও চিঠা)।</li><li><strong>বসুন্ধরা:</strong> নামজারি, বাটোয়ারা ও বন্দোবস্তের অনলাইন নাগরিক সেবা।</li><li><strong>ভূনকশা:</strong> ডিজিটাল মৌজা ও জমির ম্যাপ।</li><li><strong>NGDRS ও NOC:</strong> জমি রেজিস্ট্রেশন ও বিক্রয়ের অনাপত্তিপত্র।</li><li><strong>ই-খাজানা:</strong> অনলাইনে বার্ষিক জমির খাজানা পরিশোধ।</li></ul>',
+          g4_q: '৪. সেবা সেতুর মাধ্যমে RCCMS ধারা ১৫১ (Section 151) রিভিশন পরিচিতি',
+          g4_a: '<p><strong>Assam Land and Revenue Regulation, 1886-এর ধারা ১৫১</strong> অনুযায়ী রাজস্ব আদেশের রিভিশনের জন্য নাগরিকরা <strong>সেবা সেতু অসম</strong> পোর্টালের মাধ্যমে অনলাইনে আবেদন করতে পারেন, যা সরাসরি <strong>RCCMS</strong>-এর সাথে যুক্ত হয়ে মামলার ট্র্যাকিং ও শুনানির তথ্য দেয়।</p><p class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs mt-2"><strong>আইনগত সতর্কতা:</strong> রাজস্ব আদালতের প্রক্রিয়া ও সময়সীমা মামলার বিষয়ের ওপর নির্ভর করে। আবেদন করার আগে অভিজ্ঞ আইনজীবী বা সংশ্লিষ্ট রাজস্ব আদালতের সাথে পরামর্শ করুন।</p>',
+          social_eyebrow: 'আমাদের সাথে যুক্ত হোন',
+          social_heading: 'AMAR JOMI ASSAM-এর অফিসিয়াল চ্যানেল',
+          social_subheading: 'নতুন ভূমি-সচেতনতা ভিডিও, আপডেট ও ইনফোগ্রাফিক পেতে আমাদের পাবলিক চ্যানেলগুলো ফলো করুন।',
+          social_yt_btn: 'ইউটিউবে সাবস্ক্রাইব করুন',
+          social_fb_btn: 'ফেসবুকে ফলো করুন',
+          social_ig_sub: 'অফিসিয়াল পেজ শীঘ্রই আসছে',
+          social_ig_btn: 'শীঘ্রই আসছে',
+          disclaimer_text: '<strong>জনসচেতনতা ডিসক্লেইমার:</strong> AMAR JOMI ASSAM একটি স্বাধীন শিক্ষামূলক ও জনসচেতনতামূলক প্ল্যাটফর্ম। এটি কোনো সরকারি সংস্থা <strong>নয়</strong> এবং অসম সরকারের সাথে এর কোনো প্রাতিষ্ঠানিক সম্পর্ক নেই। এখানকার তথ্য, ক্যালকুলেটর ও গাইড কোনো আইনগত পরামর্শ নয়। যেকোনো জমির রেকর্ড, পরিমাপ ও প্রক্রিয়া সংশ্লিষ্ট সরকারি পোর্টাল ও রাজস্ব অফিস থেকে যাচাই করে নেবেন।',
+          footer_copy: '© ২০২৬ AMAR JOMI ASSAM. স্বাধীন শিক্ষামূলক ও ভূমি-সচেতনতা উদ্যোগ।',
+          watch_on_yt: 'ইউটিউবে দেখুন'
+        }
+      };
+
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      const langToggleText = document.getElementById('langToggleText');
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        langToggleText.textContent = lang === 'en' ? 'বাংলা' : 'English';
+
+        const dict = TRANSLATIONS[lang];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+        renderVideos();
+      }
+
+      langToggleBtn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'bn' : 'en');
+      });
+    });
+  </script>
+</body>
+</html>
