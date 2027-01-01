@@ -1,0 +1,89 @@
+{
+  "name": "Amar Jomi Assam - Land Calculator",
+  "short_name": "Amar Jomi",
+  "description": "Trilingual (English, Bengali, Assamese) Assam Standard (Bigha-Katha-Lessa), Hailakandi District (Bigha-Katha-Chatak-Gonda-Kora-Kranti), and Rural Land (Kedar-Powa-Jashti-Rekh-Pon) Calculator, Assam Land Portals, and Amar Jomi Assam Official Channels.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d4a2b",
+  "theme_color": "#0d4a2b",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": [
+    "utilities",
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Assam Calculator",
+      "short_name": "Assam Calc",
+      "description": "Bigha, Katha, Lessa Calculator",
+      "url": "./#calc-assam",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Hailakandi Calculator",
+      "short_name": "Hailakandi",
+      "description": "Bigha, Katha, Chatak & Gonda Calculator",
+      "url": "./#calc-hailakandi",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Rural Land Calculator",
+      "short_name": "Rural Calc",
+      "description": "Kedar, Powa, Jashti, Rekh & Pon Calculator",
+      "url": "./#calc-rural",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "All Channels",
+      "short_name": "Channels",
+      "description": "YouTube, Facebook & Instagram",
+      "url": "./#channels",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
