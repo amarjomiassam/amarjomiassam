@@ -1,4 +1,4 @@
-const CACHE_NAME = 'amarjomi-app-v7';
+const CACHE_NAME = 'amarjomi-app-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
