@@ -1,0 +1,51 @@
+===================================================================
+AMAR JOMI ASSAM - GOOGLE PLAY STORE LISTING & PUBLISHING GUIDE (v5)
+===================================================================
+
+1. APP DETAILS (Copy-Paste into Google Play Console)
+-------------------------------------------------------------------
+App Name (max 30 chars):
+Amar Jomi Assam Land Calc
+
+Short Description (max 80 chars):
+Assam, Hailakandi & Rural Land Calculator (Length x Breadth) in 3 Languages.
+
+Full Description (Includes Mandatory Non-Government Disclaimer):
+Amar Jomi Assam Land Calculator is a free, offline-capable land area converter and citizen awareness app available in English, Bengali, and Assamese.
+
+Managed by: Aktar Hussain Choudhury, Deed Writer, Hailakandi
+
+KEY FEATURES:
+• Plot Area Calculator (Length × Breadth in Feet & Inches): Supports both 2-side rectangular plots and 4-side irregular plots (North, South, East, West average), automatically converting into Assam Standard, Hailakandi, Rural (Kedar-Powa), Square Feet, Square Meter, and Decimal.
+• 3-Language Support: Switch smoothly between English, Bengali (বাংলা), and Assamese (অসমীয়া).
+• Assam Standard Land Calculator: Convert Bigha, Katha (5/Bigha), Lessa (20/Katha), Square Feet, Square Meter, Decimal/Shatak, Acre, and Hectare instantly.
+• Hailakandi District Calculator (1914 Cachar & Sylhet Scale): Convert Bigha, Katha (20/Bigha = 720 sq ft), Chatak (16/Katha = 45 sq ft), Gonda (20/Chatak = 2.25 sq ft), Kora (4/Gonda = 0.5625 sq ft), and Kranti (3/Kora = 0.1875 sq ft) with instant Assam Standard equivalent.
+• Separate Rural Land Calculator: Convert Kedar (17,460 sq ft = 1 Bigha 4 Katha 4 Chatak), Powa (7 Jashti = 4,365 sq ft = 6 Katha 1 Chatak), Jashti (4 Rekh = 623.57 sq ft), Rekh (4 Pon = 155.89 sq ft), and Pon (38.97 sq ft) with instant Hailakandi and Decimal equivalents.
+• All Official AMAR JOMI ASSAM Channels:
+  - YouTube: https://www.youtube.com/@amarjomiassam
+  - Facebook: https://www.facebook.com/amarjomiassam
+  - Instagram: https://www.instagram.com/amarjomiassam/
+• Official Assam Land Portal Directory: Direct links to Dharitree/ILRMS, Sewa Setu Assam, Bhunaksha Assam, RCCMS Assam, and Bhuvan Panchayat Geoportal.
+• Works 100% Offline for all land calculations.
+
+IMPORTANT DISCLAIMER (NON-GOVERNMENT APP):
+AMAR JOMI ASSAM is an independent public awareness and educational platform managed by Aktar Hussain Choudhury, Deed Writer, Hailakandi. This app is NOT affiliated with, endorsed by, or representing the Government of Assam or any government agency. Official portals linked inside the app belong to the Government of Assam / NRSC:
+- https://ilrms.assam.gov.in/
+- https://sewasetu.assam.gov.in/
+- https://bhunaksha.assam.gov.in/
+- https://rccms.assam.gov.in/
+- https://bhuvanpanchayat.nrsc.gov.in/index.html
+Always verify official land measurements, deeds, and records with the concerned Revenue Circle Office before any legal or financial action.
+
+2. REQUIRED PLAY CONSOLE ASSETS (INCLUDED IN THIS ZIP)
+-------------------------------------------------------------------
+- App Icon (512x512 PNG): icon-512.png
+- Maskable Icon (512x512 PNG): icon-512-maskable.png
+- Feature Graphic (1024x500 PNG): feature-graphic-1024x500.png
+- Privacy Policy URL (after uploading to GitHub):
+  https://amarjomiassam.github.io/privacy-policy.html
+
+3. DATA SAFETY FORM ANSWERS
+-------------------------------------------------------------------
+- Does your app collect or share any of the required user data types? -> NO
+- (All calculations run locally on the user's device.)
